@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8022b05e-a897-4a21-b696-3dbbae9b6ce7" name="Changes" comment="init c2 testes-e-docs" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="feat/equipe-docs" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;BrunoCGhisi&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/LuizaBordignon/CidadesInteligentes.git&quot;,
+    &quot;accountId&quot;: &quot;6e4ad828-6aca-4e24-87bc-5b6d324c8d87&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="3KeJYALVggzkQmEncmg4FAMPz4x" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "feat/c2-testes-e-docs",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-WS-252.27397.92" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8022b05e-a897-4a21-b696-3dbbae9b6ce7" name="Changes" comment="" />
+      <created>1791912144208</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1791912144208</updated>
+      <workItem from="1791912145679" duration="4697000" />
+      <workItem from="1791980912579" duration="728000" />
+      <workItem from="1791983226447" duration="12584000" />
+      <workItem from="1792062489110" duration="239000" />
+      <workItem from="1792062746863" duration="5578000" />
+      <workItem from="1792078403466" duration="514000" />
+      <workItem from="1792088038133" duration="10956000" />
+      <workItem from="1796038429616" duration="1502000" />
+    </task>
+    <task id="LOCAL-00001" summary="init new branch test commit">
+      <option name="closed" value="true" />
+      <created>1792008762777</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1792008762777</updated>
+    </task>
+    <task id="LOCAL-00002" summary="init&#10;- V2_criar_equipes.js&#10;- add descricao and constraint unique">
+      <option name="closed" value="true" />
+      <created>1792063728763</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1792063728763</updated>
+    </task>
+    <task id="LOCAL-00003" summary="init arquitetura&#10;- add&#10;- add&#10;- add- add">
+      <option name="closed" value="true" />
+      <created>1792064090613</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1792064090613</updated>
+    </task>
+    <task id="LOCAL-00004" summary="init arquitetura&#10;- add Equipe.js&#10;- add EquipeRepository.js&#10;- add EquipeRequestDTO.js&#10;- add EquipeResponseDTO.js&#10;- add EquipeMapper.js&#10;- add EquipeService.js&#10;- add EquipeController.js">
+      <option name="closed" value="true" />
+      <created>1792064410901</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1792064410901</updated>
+    </task>
+    <task id="LOCAL-00005" summary="init arquitetura&#10;- implement Equipe.js&#10;- implement EquipeRepository.js&#10;- implement EquipeRequestDTO.js&#10;- implement EquipeResponseDTO.js&#10;- implement EquipeMapper.js&#10;- implement EquipeService.js&#10;- implement EquipeController.js&#10;&#10;TODO:&#10;&#10;- Add comment in all archives&#10;- teste">
+      <option name="closed" value="true" />
+      <created>1792064645243</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1792064645243</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Add comment in all archives">
+      <option name="closed" value="true" />
+      <created>1792075216261</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1792075216261</updated>
+    </task>
+    <task id="LOCAL-00007" summary="equipe mappercommit">
+      <option name="closed" value="true" />
+      <created>1792077711273</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1792077711273</updated>
+    </task>
+    <task id="LOCAL-00008" summary=".md add">
+      <option name="closed" value="true" />
+      <created>1792078472278</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1792078472279</updated>
+    </task>
+    <task id="LOCAL-00009" summary="init c2 testes-e-docs">
+      <option name="closed" value="true" />
+      <created>1796039849105</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796039849105</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init new branch test commit" />
+    <MESSAGE value="init&#10;- V2_criar_equipes.js&#10;- add descricao and constraint unique" />
+    <MESSAGE value="init arquitetura&#10;- add&#10;- add&#10;- add" />
+    <MESSAGE value="init arquitetura&#10;- add Equipe.js&#10;- add EquipeRepository.js&#10;- add EquipeRequestDTO.js&#10;- add EquipeResponseDTO.js&#10;- add EquipeMapper.js&#10;- add EquipeService.js&#10;- add EquipeController.js" />
+    <MESSAGE value="init arquitetura&#10;- implement Equipe.js&#10;- implement EquipeRepository.js&#10;- implement EquipeRequestDTO.js&#10;- implement EquipeResponseDTO.js&#10;- implement EquipeMapper.js&#10;- implement EquipeService.js&#10;- implement EquipeController.js&#10;&#10;TODO:&#10;&#10;- Add comment in all archives&#10;- teste" />
+    <MESSAGE value="Add comment in all archives" />
+    <MESSAGE value="equipe mappercommit" />
+    <MESSAGE value=".md add" />
+    <MESSAGE value="init c2 testes-e-docs" />
+    <option name="LAST_COMMIT_MESSAGE" value="init c2 testes-e-docs" />
+  </component>
+</project>

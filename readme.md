@@ -8,11 +8,14 @@ Projeto Final da disciplina de Backend (Engenharia de Software, SATC). **Etapa 1
 
 - [Integrantes](#integrantes)
 - [O problema](#o-problema)
+- [Carta-desafio sorteada: C2 Caixa de Vidro](#carta-desafio-sorteada-c2-caixa-de-vidro)
 - [Tecnologias](#tecnologias)
 - [Arquitetura](#arquitetura)
 - [Entidades](#entidades)
 - [Rotas](#rotas)
 - [Como executar](#como-executar)
+- [Como rodar os testes](#como-rodar-os-testes)
+- [Limitações](#limitações)
 - [Situação do projeto](#situação-do-projeto)
 - [Como o projeto atende aos critérios da revisão](#como-o-projeto-atende-aos-critérios-da-revisão)
 - [Documentação](#documentação)
@@ -52,6 +55,27 @@ Os papéis descrevem o uso do sistema. Esta etapa não tem autenticação, entã
 
 **Fora do escopo:** aplicativo móvel, integração com sensores urbanos em tempo real, geolocalização automática e integração direta com sistemas da prefeitura. Também não fazem parte desta etapa as rotas `PUT` e `DELETE`, o frontend e a atribuição de equipe a uma ocorrência.
 
+## Carta-desafio sorteada: C2 Caixa de Vidro
+
+A carta C2 pede que o funcionamento interno da API seja visível e verificável, com 3 critérios. O plano completo está em [docs/plano-da-carta.md](docs/plano-da-carta.md).
+
+| Critério da carta | Como foi implementado | Onde está |
+| --- | --- | --- |
+| 1. Operações críticas (criar, atualizar, excluir) geram log INFO, WARN ou ERROR | O `pino` gera uma instância única de logger, injetada pelo construtor dos três Services. **INFO** quando a operação dá certo (com `id` e, nas ocorrências, o status). **WARN** quando uma regra de negócio é violada (R2, R3, R4, nome duplicado, categoria com ocorrências) ou o registro não existe. **ERROR** para falhas inesperadas (500), registradas pelo `ApiExceptionHandler`. | `src/config/logger.js`, `src/service/*Service.js`, `src/controller/ApiExceptionHandler.js`, `src/server.js` |
+| 2. Suíte de testes cobrindo um Service, com sucesso e erro | `OcorrenciaService` (R1, transições de status, R2, R3, R4 e 404) e `CategoriaService` (criação, nome duplicado, 404, atualização e exclusão), com repository, mapper e logger simulados. Os testes de `CategoriaService` também conferem o nível do log emitido. | `test/OcorrenciaService.test.js`, `test/CategoriaService.test.js` |
+| 3. Testes rodam por comando único, sem intervenção manual | `npm test` roda o runner nativo `node --test`. Não precisa de banco, Docker nem API no ar. | script `test` do `package.json` |
+
+Como o logger entra pelo construtor (`new CategoriaService(repository, mapper, logger)`), os testes passam um logger simulado e o terminal fica limpo. Em produção, o parâmetro assume o logger do `pino` por padrão.
+
+**Exemplo de log no terminal** (uma linha JSON por evento; o nível aparece como número: 30 = INFO, 40 = WARN, 50 = ERROR):
+
+```
+{"level":30,"time":1764532800000,"pid":1234,"hostname":"pc","ocorrenciaId":1,"status":"ABERTA","msg":"Ocorrência criada"}
+{"level":40,"time":1764532860000,"pid":1234,"hostname":"pc","ocorrenciaId":1,"de":"ABERTA","para":"CONCLUIDA","msg":"Transição de status recusada"}
+```
+
+O nível mínimo é controlado pela variável de ambiente `LOG_LEVEL` (padrão `info`).
+
 ## Tecnologias
 
 | O quê               | Qual                                                  |
@@ -64,6 +88,8 @@ Os papéis descrevem o uso do sistema. Esta etapa não tem autenticação, entã
 | Migrations          | Migrations do TypeORM, versionadas em `db/migration/` |
 | Validação           | Zod                                                   |
 | Documentação da API | swagger-ui-express (contrato em `src/docs/openapi.js`) |
+| Logs                | pino (JSON estruturado, em `src/config/logger.js`)    |
+| Testes              | `node:test` e `node:assert`, nativos do Node.js       |
 
 O projeto usa Node.js em vez de Java + Spring Boot. A seção [Como o projeto atende aos critérios da revisão](#como-o-projeto-atende-aos-critérios-da-revisão) mostra o equivalente de cada peça.
 
@@ -99,7 +125,11 @@ CidadesInteligentes/
 ├── docs/
 │   ├── modelo-de-dominio.md
 │   ├── contrato-da-api.md
+│   ├── plano-da-carta.md
 │   └── autoavaliacao.md
+├── test/
+│   ├── OcorrenciaService.test.js
+│   └── CategoriaService.test.js
 ├── db/migration/
 │   ├── V1__criar_categorias.js
 │   ├── V2__criar_equipes.js
@@ -240,6 +270,29 @@ Para registrar uma ocorrência é preciso ter ao menos uma categoria cadastrada:
 
 Para parar: `Ctrl+C` na API e `docker compose stop` no banco. Para apagar o banco e rodar as migrations do zero: `docker compose down -v` e suba de novo.
 
+## Como rodar os testes
+
+Com as dependências instaladas (`npm install`), um único comando roda tudo:
+
+```
+npm test
+```
+
+Não é preciso subir o PostgreSQL nem a API: os Services são testados com objetos simulados. O comando termina com o resumo (`# pass`, `# fail`) e sai com código diferente de zero se algum teste falhar.
+
+| Arquivo | O que cobre |
+| --- | --- |
+| `test/OcorrenciaService.test.js` | Sucesso: R1 e transições ABERTA → EM_ATENDIMENTO → CONCLUIDA. Erro: R4, R2, R3, transição inválida e `OcorrenciaNaoEncontradaError`. |
+| `test/CategoriaService.test.js` | Sucesso: criar, buscar, atualizar e remover. Erro: nome duplicado (400), categoria inexistente (404) e exclusão de categoria com ocorrências (400). Também confere o nível do log (INFO ou WARN). |
+
+## Limitações
+
+- Os testes cobrem apenas os Services de `Ocorrencia` e `Categoria`. Controllers, repositories, mappers e `EquipeService` não têm testes automatizados.
+- São testes unitários com objetos simulados: não consultam o PostgreSQL real, então não validam as migrations nem o índice único parcial da regra R4.
+- Os logs saem só no terminal, em JSON, sem arquivo, rotação ou envio para uma ferramenta de monitoramento. Não há identificador de requisição ligando as linhas de uma mesma chamada.
+- Erros de validação (400 do Zod) e JSON inválido não geram log; só as regras de negócio, os 404 dos Services e os erros 500 são registrados.
+- Não há autenticação: os logs não dizem quem executou cada operação.
+
 ## Situação do projeto
 
 | Parte        | Situação                                                                                                          |
@@ -289,4 +342,5 @@ Os critérios da revisão citam nomes do Java e do Spring. Como o projeto é em 
 | ---------------------------------------------- | ------------------------------------------------------------ |
 | [Modelo de domínio](docs/modelo-de-dominio.md) | Entidades, relacionamentos, diagrama das tabelas, migrations |
 | [Contrato da API](docs/contrato-da-api.md)     | Todas as rotas, os DTOs, exemplos de JSON e erros            |
+| [Plano da carta](docs/plano-da-carta.md)       | Entrega 01: carta C2, rotas afetadas, dependências e maior risco |
 | [Autoavaliação](docs/autoavaliacao.md)         | Os critérios da revisão do código, marcados pelo grupo       |
